@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Валентинка</title>
+
+<style>
+body{
+    margin: 0;
+    background: url(https://i.pinimg.com/originals/b0/fd/16/b0fd16dc100189907d84096b5e6d34ef.gif);
+    background-size: cover;
+    font-family: Arial, sans-serif;
+}
+
+h1{
+    color: #ff3b9d;
+    text-shadow: 2px 2px 6px black;
+    text-align: center;
+}
+
+img{
+    width: 400px;
+    height: 500px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px black;
+}
+
+header{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+main{
+    width:100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+.buttons{
+    width: 30%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+button{
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes{
+    background: #ff3b9d;
+    color: white;
+}
+
+#no{
+    background: black;
+    color: white;
+}
+
+.result{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 40px;
+    text-shadow: 2px 2px 10px black;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    img{
+        width: 90%;
+        height: auto;
+    }
+
+    .buttons{
+        width: 90%;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ФОНОВАЯ МУЗЫКА -->
+<audio id="music" loop preload="auto"></audio>
+
+<header id="header">
+    <img src="img/photo_2026-02-08_17-47-35.jpg" alt="" />
+</header>
+
+<main id="main">
+<h1>ТЫ БУДИШЬ МАЕЙ ВАЛЕНТИНКАЙ НА ДЕНЬ РАСТРЕЛЛА ЧИКАТИЛА?</h1>
+
+<div class="buttons">
+    <button id="yes">ДА</button>
+    <button id="no">НЕТ</button>
+</div>
+</main>
+
+<script>
+const music = document.getElementById('music');
+music.src = 'music/song.mp3';
+music.volume = 0.25;       // ← безопасная громкость
+music.loop = true;
+
+// попытка автозапуска
+function startMusic() {
+    music.play().catch(() => {});
+}
+
+// старт при любом клике (обход запретов браузера)
+document.addEventListener('click', startMusic, { once: true });
+document.addEventListener('touchstart', startMusic, { once: true });
+
+let yesBtn = document.getElementById('yes');
+let noBtn = document.getElementById('no');
+let main = document.getElementById('main');
+let header = document.getElementById('header');
+let size = 18;
+
+noBtn.addEventListener('click', () => {
+    size += 8;
+
+    // обе кнопки растут одинаково
+    yesBtn.style.fontSize = size + 'px';
+    yesBtn.style.padding = (10 + size/2) + 'px';
+
+    noBtn.style.fontSize = size + 'px';
+    noBtn.style.padding = (10 + size/2) + 'px';
+
+    if (!document.getElementById('noMessages')) {
+        let messages = document.createElement('div');
+        messages.id = 'noMessages';
+        messages.style.color = 'red';
+        messages.style.fontSize = '24px';
+        messages.style.textAlign = 'center';
+        messages.style.marginTop = '20px';
+        messages.innerHTML = `Ты чо ахуела совсем!?`;
+        main.appendChild(messages);
+    }
+
+    // музыка НЕ прерывается
+    startMusic();
+});
+
+yesBtn.addEventListener('click', () => {
+    // музыка продолжает играть
+    startMusic();
+
+    main.style.display = 'none';
+    header.style.display = 'none';
+
+    let div = document.createElement('div');
+    div.className = 'result';
+
+    div.innerHTML = `
+        <img src="img/photo_2026-02-08_17-47-31.jpg" style="width:320px;height:auto;margin-bottom:15px;">
+        <p>я тибя очинь люблю,ю со факин спешал</p>
+    `;
+
+    document.body.appendChild(div);
+});
+</script>
+
+</body>
+</html>

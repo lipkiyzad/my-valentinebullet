@@ -1,0 +1,26 @@
+body{
+    background: url(https://i.pinimg.com/originals/b0/fd/16/b0fd16dc100189907d84096b5e6d34ef.gif);
+}
+h1{
+    color: yellow;
+}
+img{
+    width: 400px;
+    height: 500px;
+}
+header{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+main{
+    width:100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.buttons{
+    width: 30%;
+    display: flex;
+    justify-content: space-around;
+}
